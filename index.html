@@ -12,9 +12,15 @@
 
   <div class="phone">
     <div class="overlay">
+      <!-- Decorative Top Edge -->
+      <div class="parapet-top"></div>
 
       <!-- HOME VIEW -->
       <div id="home-view">
+        <div style="position: absolute; top: 20px; right: 20px; z-index: 100;">
+          <button onclick="showLogin()"
+            style="background:rgba(255,255,255,0.8); border:none; border-radius:50%; width:35px; height:35px; cursor:pointer; font-size:16px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">👤</button>
+        </div>
         <div class="logo">
           <h1>AlUla Pay</h1>
           <p>Faisal Al‑Shammari | Data Analyst</p>
@@ -70,6 +76,88 @@
         </div>
       </div>
 
+      <!-- ADMIN LOGIN MODAL -->
+      <div id="login-modal" class="hidden fade-in"
+        style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(78, 52, 46, 0.9); display:flex; justify-content:center; align-items:center; z-index: 200; backdrop-filter: blur(5px);">
+        <div class="section" style="width:70%; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+          <h3 style="margin-top:0; color:#3e2723;">Owner Access</h3>
+          <p style="font-size:12px; margin-bottom:15px; opacity:0.7;">Enter credentials to view stats</p>
+          <input type="text" id="admin-user" placeholder="Username"
+            style="padding:12px; width:80%; margin-bottom:10px; border:1px solid #d7ccc8; border-radius:8px; background:#f5f5f5; outline:none;">
+          <input type="password" id="admin-pass" placeholder="Password"
+            style="padding:12px; width:80%; margin-bottom:15px; border:1px solid #d7ccc8; border-radius:8px; background:#f5f5f5; outline:none;">
+          <div style="display:flex; justify-content:center; gap:10px;">
+            <button onclick="checkLogin()"
+              style="padding:10px 20px; background:#4e342e; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Login</button>
+            <button onclick="hideLogin()"
+              style="padding:10px 20px; background:rgba(0,0,0,0.05); color:#4e342e; border:none; border-radius:8px; cursor:pointer;">Cancel</button>
+          </div>
+          <p id="login-error" style="color:#d32f2f; display:none; font-size:12px; margin-top:10px;">Incorrect Password
+          </p>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD VIEW -->
+      <div id="admin-view" class="hidden fade-in">
+        <div class="detail-header">
+          <button class="back-btn" onclick="showHomeFromAdmin()">←</button>
+          <h2 style="color: #fff; margin: 0; font-size: 20px;">Owner Dashboard</h2>
+        </div>
+
+        <div class="section">
+          <h2 style="border-left-color: #5d4037;">Platform Overview</h2>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom: 5px;">
+            <div style="background:rgba(255,255,255,0.6); padding:15px; border-radius:15px; text-align:center;">
+              <div style="font-size:24px; font-weight:bold; color:#4e342e;">12.5K</div>
+              <div style="font-size:11px; font-weight:600; color:#8d6e63; text-transform:uppercase;">Total Visitors
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.6); padding:15px; border-radius:15px; text-align:center;">
+              <div style="font-size:24px; font-weight:bold; color:#4e342e;">850</div>
+              <div style="font-size:11px; font-weight:600; color:#8d6e63; text-transform:uppercase;">Daily Active
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 style="border-left-color: #5d4037;">Weekly Traffic</h2>
+          <!-- Simple CSS Bar Chart -->
+          <div
+            style="display:flex; align-items:flex-end; height:120px; gap:8px; padding:15px 0 5px; border-bottom:1px solid rgba(0,0,0,0.1);">
+            <div style="flex:1; background:#d7ccc8; height:40%; border-radius:4px 4px 0 0;"></div>
+            <div style="flex:1; background:#bcaaa4; height:65%; border-radius:4px 4px 0 0;"></div>
+            <div style="flex:1; background:#8d6e63; height:50%; border-radius:4px 4px 0 0;"></div>
+            <div style="flex:1; background:#6d4c41; height:85%; border-radius:4px 4px 0 0;"></div>
+            <div style="flex:1; background:#5d4037; height:55%; border-radius:4px 4px 0 0;"></div>
+            <div style="flex:1; background:#4e342e; height:95%; border-radius:4px 4px 0 0;"></div>
+            <div style="flex:1; background:#3e2723; height:75%; border-radius:4px 4px 0 0;"></div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; font-size:10px; opacity:0.7; font-weight:bold; margin-top:5px;">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 style="border-left-color: #5d4037;">Recent Activity</h2>
+          <ul style="list-style:none; padding:0; font-size:13px; color:#5d4037;">
+            <li
+              style="padding:12px 0; border-bottom:1px solid rgba(0,0,0,0.05); display:flex; justify-content:space-between;">
+              <span>New user registration</span> <span style="font-size:11px; opacity:0.6;">2m</span>
+            </li>
+            <li
+              style="padding:12px 0; border-bottom:1px solid rgba(0,0,0,0.05); display:flex; justify-content:space-between;">
+              <span>Ticket Purchased</span> <span style="font-size:11px; opacity:0.6;">15m</span>
+            </li>
+            <li
+              style="padding:12px 0; border-bottom:1px solid rgba(0,0,0,0.05); display:flex; justify-content:space-between;">
+              <span>Support Query</span> <span style="font-size:11px; opacity:0.6;">1h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
     </div>
 
   </div>
@@ -82,6 +170,38 @@
 
     function showHome() {
       document.getElementById('sports-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+    }
+
+    // Admin Logic
+    function showLogin() {
+      document.getElementById('login-modal').classList.remove('hidden');
+      document.getElementById('login-modal').style.display = 'flex';
+    }
+
+    function hideLogin() {
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('login-modal').style.display = 'none';
+      document.getElementById('login-error').style.display = 'none';
+      document.getElementById('admin-user').value = '';
+      document.getElementById('admin-pass').value = '';
+    }
+
+    function checkLogin() {
+      const user = document.getElementById('admin-user').value;
+      const pass = document.getElementById('admin-pass').value;
+
+      if (user === 'fms' && pass === '1234') {
+        hideLogin();
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    }
+
+    function showHomeFromAdmin() {
+      document.getElementById('admin-view').classList.add('hidden');
       document.getElementById('home-view').classList.remove('hidden');
     }
   </script>
