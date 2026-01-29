@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faisal | AlUla Pay Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="phone">
+    <div class="overlay">
+
+      <!-- HOME VIEW -->
+      <div id="home-view">
+        <div class="logo">
+          <h1>AlUla Pay</h1>
+          <p>Faisal Al‑Shammari | Data Analyst</p>
+        </div>
+
+        <div class="grid">
+          <div class="icon"><span>💳</span><span>Pay</span></div>
+          <div class="icon"><span>🔍</span><span>Explore</span></div>
+          <div class="icon"><span>📅</span><span>Events</span></div>
+          <div class="icon"><span>🎈</span><span>Experiences</span></div>
+          <div class="icon" onclick="showSports()">
+            <span>🏃</span><span>Sports</span>
+          </div>
+          <div class="icon"><span>⭐</span><span>Rewards</span></div>
+        </div>
+
+        <div class="section">
+          <h2>About Me</h2>
+          <p>
+            I am a fourth-year AI & Data Science student passionate about data analysis and building data-driven
+            solutions. My goal is to work as a Data Analyst.
+          </p>
+        </div>
+
+        <div class="section">
+          <h2>Project Focus</h2>
+          <p>
+            AlUla Pay is a tourism-focused digital platform concept supporting Saudi Arabia’s digital transformation
+            using data, databases, and AI-driven ideas.
+          </p>
+        </div>
+      </div>
+
+      <!-- SPORTS DETAIL VIEW (Hidden by default) -->
+      <div id="sports-view" class="hidden fade-in">
+        <div class="detail-header">
+          <button class="back-btn" onclick="showHome()">←</button>
+          <h2 style="color: #fff; margin: 0; font-size: 20px;">Sports</h2>
+        </div>
+
+        <div class="club-info">
+          <img src="https://ui-avatars.com/api/?name=AlUla+Club&background=8b5e34&color=fff&size=128&bold=true"
+            alt="AlUla Club Logo" class="club-logo">
+          <h1 class="club-title">AlUla Club</h1>
+          <div class="club-desc">
+            <p>
+              <strong>AlUla Club</strong> is a prominent sports entity representing the historic city of AlUla.
+            </p>
+            <p>
+              The club plays a vital role in the region's development, fostering athletic talent and promoting a vibrant
+              sports culture aligned with the vision of AlUla as a global destination.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function showSports() {
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('sports-view').classList.remove('hidden');
+    }
+
+    function showHome() {
+      document.getElementById('sports-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+
+</html>
